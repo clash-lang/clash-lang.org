@@ -1,0 +1,9 @@
+{
+    "name": "Lara",
+    "bio": "Lara works at <a href='http://qbaylogic.com'>QBayLogic</a> since 2022 as a software engineer.",
+    "image": "/media/logos/favicon.svg",
+    "weight": 1,
+    "social": {
+        "github": "https://www.github.com/hydrolarus"
+    }
+}
