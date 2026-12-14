@@ -24,7 +24,7 @@ Here at QBayLogic we love to use Clash to build some circuits! Some might even s
 
 Clash gives us the option to use abstractions that are not easily achieveable in other HDLs. We have abstractions for passing around clock signals implicitly, we have abstractions for running State monads as a circuit, we have abstractions to keep track of the latency of circuits.
 
-But we didn't really have a powerful abstraction for circuits themselves! So we made `clash-protocols`! But why, and how, and what??
+But we didn't really have a powerful abstraction for circuits themselves! So we made [`clash-protocols`][git-repo]! But why, and how, and what??
 
 One step back: one area where we really felt this lack of abstraction was with on-chip protocols.
 
@@ -34,7 +34,7 @@ In larger designs, some parts of your circuit need to communicate with other, se
 
 This communication can be done ad-hoc, as best as those can be made to fit together, but often it makes sense to use an agreed upon protocol, a set of rules and expectations for each side of the communication.
 
-One open-source on-chip protocol is Wishbone. It has many options to be flexible in different situations, but here we show one simple use case.
+One open-source on-chip protocol is [Wishbone](https://en.wikipedia.org/wiki/Wishbone_(computer_bus)). It has many options to be flexible in different situations, but here we show one simple use case.
 
 One component can make a request to another, for example a read or write at an address. It will present that request to the other component until it responds with either an acknowledge (maybe with some extra data attached) or an error.
 
@@ -230,7 +230,7 @@ We mentioned Wishbone as a real-world on-chip protocol, but the real-world can b
 
 Sometimes you just need something simple. 😌
 
-The simplest (useful) protocol in `clash-protocols` is a data flow protocol called `Df`. A request is `Maybe data` and the response can be `Ack True` or `Ack False`. But even with `Df` you can build very useful circuits (especially when you consider that you can compose protocols)!
+The simplest (useful) protocol in `clash-protocols` is a data flow protocol called [`Df`](https://github.com/clash-lang/clash-protocols/blob/e9ea57bd475cd7001e7f765be8bd75efbea4c00d/clash-protocols/src/Protocols/Df.hs#L129-L137). A request is `Maybe data` and the response can be `Ack True` or `Ack False`. But even with `Df` you can build very useful circuits (especially when you consider that you can compose protocols)!
 
 A FIFO buffer? On the left side you can queue data with `Df` and on the right side you can accept (ACK or not) the latest element from the buffer!
 ```hs
@@ -246,7 +246,7 @@ There is also `PacketStream` which is similar to `Df` but for streaming data ins
 
 Wishbone is pretty cool, but because implementing the whole specification is a lot of work and we are not done with that yet, it is currently available under an `Experimental` module. There are more useful protocols that are still work in progress or where we haven't figured out the best APIs yet, so they are also under that `Experimental` module.
 
-For example, the simple protocol `Df` is nice, but there is also `ReqResp` which, as the name hopefully implies, has requests and responses! You can send a `Maybe request` and get a `Maybe response`! Like `Df` but you can give more than an ACK or not.
+For example, the simple protocol `Df` is nice, but there is also [`ReqResp`](https://github.com/clash-lang/clash-protocols/blob/e9ea57bd475cd7001e7f765be8bd75efbea4c00d/clash-protocols/src/Protocols/Experimental/ReqResp.hs#L45-L65) which, as the name hopefully implies, has requests and responses! You can send a `Maybe request` and get a `Maybe response`! Like `Df` but you can give more than an ACK or not.
 
 Other big real-world protocols with experimental support are AXI-4 and Avalon.
 
@@ -256,7 +256,7 @@ Oh and when none of those fit your use case, you can use `CSignal dom a` just li
 
 With all those composable protocols, wiring up components can get pretty messy again! Not quite as messy as without `clash-protocols`, but you still might need to compose and de-compose protocols to make them work.
 
-So for one last _grande_ introduction for this post: `circuit-notation`.
+So for one last _grande_ introduction for this post: [`circuit-notation`](https://github.com/cchalmers/circuit-notation).
 
 This is a GHC plugin that allows us to use a notation to build up circuits more easily.
 
@@ -318,8 +318,11 @@ chip = circuit $ \(cpuProtocol, jtag) -> do
 
 That was a journey! But we hope you can see why this is exciting! Lots of really cool stuff can be built on top of `clash-protocols` and for many projects at QBayLogic we have switched to using `Circuit`s with great success!
 
-If you want to get your feet wet (... or fingers? on a keyboard??) then check out the [repository](https://github.com/clash-lang/clash-protocols) and the [package on Hackage](https://hackage-content.haskell.org/package/clash-protocols).
+If you want to get your feet wet (... or fingers? on a keyboard??) then check out the [repository][git-repo] and the [package on Hackage][hackage].
 
 We would love to hear from you how you like it! So please write a post [on our forum](https://clash-lang.discourse.group/) or say hi in [the Discord server](https://discord.gg/rebGq25FB4), or if posting on [BlueSky](https://bsky.app/profile/clash-lang.bsky.social) or the [Fediverse](https://fosstodon.org/@ClashHDL) is more your thing, we are there too!
 
 Thank you for reading and until next time! 👋
+
+[git-repo]: https://github.com/clash-lang/clash-protocols
+[hackage]: https://hackage-content.haskell.org/package/clash-protocols
